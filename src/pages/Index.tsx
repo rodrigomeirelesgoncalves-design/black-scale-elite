@@ -1,12 +1,28 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import HeroSection from "@/components/HeroSection";
+import RuptureSection from "@/components/RuptureSection";
+import MechanismSection from "@/components/MechanismSection";
+import SecuritySection from "@/components/SecuritySection";
+import GuaranteeSection from "@/components/GuaranteeSection";
+import CTASection from "@/components/CTASection";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background overflow-x-hidden">
+      <HeroSection />
+      <RuptureSection />
+      <MechanismSection />
+      <SecuritySection />
+      <GuaranteeSection />
+      <CTASection />
+
+      <footer className="py-12 border-t border-border">
+        <div className="container text-center">
+          <span className="font-display text-2xl text-gradient-gold">BLACK SCALE</span>
+          <p className="font-body text-xs text-muted-foreground mt-3 tracking-widest uppercase">
+            Performance Subterrânea © {new Date().getFullYear()}
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
