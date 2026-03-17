@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  role      String
+  createdAt DateTime @default(now())
+  leads     Lead[]
+  tasks     Task[]
+}
+
+model Lead {
+  id              String   @id @default(cuid())
+  name            String
+  company         String
+  email           String
+  niche           String
+  city            String
+  state           String
+  status          String
+  stage           String
+  score           Int      @default(0)
+  potentialTicket Float
+  ownerId         String
+  owner           User     @relation(fields: [ownerId], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  @@index([stage, status])
+}
+
+model Client {
+  id            String    @id @default(cuid())
+  name          String
+  contact       String
+  contractType  String
+  setupValue    Float
+  recurringValue Float
+  projects      Project[]
+  revenue       RevenueEntry[]
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  name      String
+  status    String
+  progress  Int      @default(0)
+  dueAt     DateTime
+  clientId  String
+  client    Client   @relation(fields: [clientId], references: [id])
+  tasks     Task[]
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  status    String
+  priority  String
+  points    Int      @default(0)
+  dueAt     DateTime
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id])
+}
+
+model RevenueEntry {
+  id            String   @id @default(cuid())
+  service       String
+  status        String
+  expectedValue Float
+  receivedValue Float
+  dueAt         DateTime
+  clientId      String
+  client        Client   @relation(fields: [clientId], references: [id])
+}
+
+model RewardEvent {
+  id        String   @id @default(cuid())
+  action    String
+  points    Int
+  createdAt DateTime @default(now())
+}
