@@ -1,73 +1,85 @@
-# Welcome to your Lovable project
+# Agency CRM Pro
 
-## Project info
+CRM operacional completo para agências de serviço, cobrindo prospecção, pipeline comercial, onboarding, projetos, cronogramas, tarefas, faturamento e gamificação de produtividade.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Visão geral
 
-## How can I edit this code?
+O projeto entrega uma aplicação visual premium em React + TypeScript com módulos integrados:
+- Login e sessão local demo
+- Dashboard executivo
+- Leads/Prospecção
+- Pipeline Kanban com drag-and-drop
+- Clientes e projetos automáticos pós-fechamento
+- Tarefas operacionais com pontuação
+- Faturamento com atualização de recebimentos
+- Painel de recompensas
 
-There are several ways of editing your application.
+## Arquitetura
 
-**Use Lovable**
+### Frontend (implementado)
+- Vite + React + TypeScript
+- Tailwind + shadcn/ui + lucide-react
+- Estrutura modular por domínio (`types`, `data`, `lib`, `pages`)
+- Camada de armazenamento local (`localStorage`) simulando backend com regras de negócio.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+### Backend/DB (preparado)
+- `prisma/schema.prisma` com entidades principais
+- `docker-compose.yml` com PostgreSQL
+- `.env.example` com variáveis esperadas
 
-Changes made via Lovable will be committed automatically to this repo.
+> Observação: neste ambiente o registro npm bloqueou instalação de dependências adicionais para Prisma/Node API, então a execução funcional atual usa store local persistente no browser e deixa a base de dados pronta para evolução.
 
-**Use your preferred IDE**
+## Estrutura de pastas
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+```bash
+src/
+  data/demo.ts           # seed demo da aplicação
+  lib/storage.ts         # regras de negócio + persistência
+  types/crm.ts           # entidades principais do domínio
+  pages/Login.tsx        # autenticação demo
+  pages/crm/CrmApp.tsx   # shell principal e módulos
+prisma/schema.prisma     # modelagem relacional preparada
+```
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Como rodar em localhost
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Aplicação: `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Credenciais demo:
+- `admin@agencycrm.local`
+- `admin123`
 
-**Use GitHub Codespaces**
+## Fluxos implementados
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+1. Cadastro de lead manual
+2. Lead entra no pipeline
+3. Drag-and-drop muda etapa
+4. Ao mover para `GANHO`, sistema cria:
+   - Cliente
+   - Projeto
+   - Tarefa de onboarding
+   - Evento de pontuação
+5. Concluir tarefa gera pontos
+6. Marcar recebimento como pago gera pontos financeiros
+7. Dashboard e score refletem os eventos
 
-## What technologies are used for this project?
+## Docker (banco preparado)
 
-This project is built with:
+```bash
+docker compose up -d
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Próximos passos (roadmap)
 
-## How can I deploy this project?
+1. Integrar API REST real (Auth.js + Prisma)
+2. Substituir store local por camada repository com PostgreSQL
+3. Adicionar RBAC completo por módulo
+4. Relatórios com exportação CSV
+5. Adapters externos (WhatsApp, e-mail, IA, webhooks)
+6. Filas para automações recorrentes (Redis/BullMQ)
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
